@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ProveedoresApp.Views.ProveedoresView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Proveedores App"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="Nombre" Text="{Binding Nombre}" />
+            <Entry Placeholder="Empresa" Text="{Binding Empresa}" />
+            <Entry Placeholder="Teléfono" Text="{Binding Telefono}" Keyboard="Telephone" />
+            <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Agregar" Command="{Binding AgregarCommand}" />
+                <Button Text="Editar" Command="{Binding EditarCommand}" />
+                <Button Text="Eliminar" Command="{Binding EliminarCommand}" />
+                <Button Text="Limpiar" Command="{Binding LimpiarCommand}" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Proveedores}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding ProveedorSeleccionado}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="10">
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Empresa}" />
+                            <Label Text="{Binding Telefono}" />
+                            <Label Text="{Binding Email}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
